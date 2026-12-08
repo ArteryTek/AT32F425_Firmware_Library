@@ -222,24 +222,6 @@
             </field>
           </fields>
         </register>
-        <register>
-          <name>CTRL2</name>
-          <displayName>CTRL2</displayName>
-          <description>Power control register 2
-          (PWC_CTRL2)</description>
-          <addressOffset>0x20</addressOffset>
-          <size>0x20</size>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>VREXLPEN</name>
-              <description>Voltage regulator extra low power mode enable</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
       </registers>
     </peripheral>
     <peripheral>
@@ -6070,7 +6052,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit flash select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -9455,19 +9437,6 @@
               <bitWidth>1</bitWidth>
             </field>
             <field>
-              <name>TWCMSEL</name>
-              <description>Two-way count mode
-              selection</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-            <field>
-              <name>OWCDIR</name>
-              <description>One-way count direction</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
               <name>OCMEN</name>
               <description>One cycle mode enable</description>
               <bitOffset>3</bitOffset>
@@ -9534,7 +9503,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit flash select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -10226,7 +10195,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit flash select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -18681,7 +18650,7 @@
     </peripheral>
     <peripheral>
       <name>ACC</name>
-      <description>HSI Auto Clock Calibration</description>
+      <description>HICK Auto Clock Calibration</description>
       <groupName>ACC</groupName>
       <baseAddress>0x40006C00</baseAddress>
       <addressBlock>
@@ -18773,14 +18742,14 @@
           <resetValue>0x2080</resetValue>
           <fields>
             <field>
-              <name>ACC_HSITRIM</name>
+              <name>HICKTRIM</name>
               <description>Internal high-speed auto clock trimming</description>
         <access>read-only</access>
               <bitOffset>8</bitOffset>
               <bitWidth>6</bitWidth>
             </field>
             <field>
-              <name>ACC_HSICAL</name>
+              <name>HICKCAL</name>
               <description>Internal high-speed auto clock calibration</description>
               <access>read-only</access>
         <bitOffset>0</bitOffset>
@@ -19414,7 +19383,7 @@
           <fields>
             <field>
               <name>DBN1</name>
-              <description>high bit for Data bit num</description>
+              <description>high bit for data bit num</description>
               <bitOffset>28</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -19438,7 +19407,7 @@
             </field>
             <field>
               <name>DBN0</name>
-              <description>Data bit num</description>
+              <description>low bit for data bit num</description>
               <bitOffset>12</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -19526,7 +19495,7 @@
           <resetValue>0x0000</resetValue>
           <fields>
             <field>
-              <name>ID7_4</name>
+              <name>IDH</name>
               <description>bit 7-4 for usart identification</description>
               <bitOffset>28</bitOffset>
               <bitWidth>4</bitWidth>
@@ -19586,8 +19555,14 @@
               <bitWidth>1</bitWidth>
             </field>
             <field>
-              <name>ID</name>
-              <description>USART identification</description>
+              <name>IDBN</name>
+              <description>Identification bit num</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>IDL</name>
+              <description>bit 7-4 for usart identification</description>
               <bitOffset>0</bitOffset>
               <bitWidth>4</bitWidth>
             </field>
@@ -19720,14 +19695,19 @@
       <name>USART3</name>
       <baseAddress>0x40004800</baseAddress>
       <interrupt>
-        <name>USART3</name>
+        <name>USART4_3</name>
         <description>USART4_3 global interrupt</description>
         <value>29</value>
       </interrupt>
     </peripheral>
-    <peripheral derivedFrom="USART1">
+	<peripheral derivedFrom="USART1">
       <name>USART4</name>
       <baseAddress>0x40004C00</baseAddress>
+      <interrupt>
+        <name>USART4_3</name>
+        <description>USART4_3 global interrupt</description>
+        <value>29</value>
+      </interrupt>
     </peripheral>
     <peripheral>
       <name>ADC</name>
@@ -20163,13 +20143,13 @@
           <addressOffset>0x24</addressOffset>
           <size>0x20</size>
           <access>read-write</access>
-          <resetValue>0x00000FFF</resetValue>
+          <resetValue>0x0000FFFF</resetValue>
           <fields>
             <field>
               <name>VMHB</name>
               <description>Voltage monitoring high boundary</description>
               <bitOffset>0</bitOffset>
-              <bitWidth>12</bitWidth>
+              <bitWidth>16</bitWidth>
             </field>
           </fields>
         </register>
@@ -20186,7 +20166,7 @@
               <name>VMLB</name>
               <description>Voltage monitoring low boundary</description>
               <bitOffset>0</bitOffset>
-              <bitWidth>12</bitWidth>
+              <bitWidth>16</bitWidth>
             </field>
           </fields>
         </register>
@@ -20895,6 +20875,29 @@
             </field>
           </fields>
         </register>
+        <register>
+          <name>SER_ID</name>
+          <displayName>SER_ID</displayName>
+          <description>SERIES ID</description>
+          <addressOffset>0x20</addressOffset>
+          <size>0x20</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <fields>
+            <field>
+              <name>REV_ID</name>
+              <description>version ID</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>3</bitWidth>
+            </field>
+            <field>
+              <name>SER_ID</name>
+              <description>series ID</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>8</bitWidth>
+            </field>
+          </fields>
+        </register>
       </registers>
     </peripheral>
     <peripheral>
@@ -20938,7 +20941,7 @@
               <name>CDT</name>
               <description>Common Data</description>
               <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
+              <bitWidth>8</bitWidth>
             </field>
           </fields>
         </register>
@@ -20956,6 +20959,12 @@
               <description>Reset bit</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>POLY_SIZE</name>
+              <description>Polynomial size</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>2</bitWidth>
             </field>
             <field>
               <name>REVID</name>
@@ -20983,6 +20992,23 @@
             <field>
               <name>IDT</name>
               <description>Initial Data</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>POLY</name>
+          <displayName>POLY</displayName>
+          <description>Polynomial coefficient register</description>
+          <addressOffset>0x14</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x04C11DB7</resetValue>
+          <fields>
+            <field>
+              <name>POLY</name>
+              <description>polynomial coefficient</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
             </field>
@@ -21019,13 +21045,6 @@
               <description>Wait cycle</description>
               <bitOffset>0</bitOffset>
               <bitWidth>3</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>HFCYC_EN</name>
-              <description>Half cycle acceleration access enable</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
